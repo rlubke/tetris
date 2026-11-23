@@ -9,7 +9,8 @@ static func next() -> Tetromino:
 		_current_tetrominos.shuffle()
 		
 	return _current_tetrominos.pop_back()
-	
+
+
 # ----- private static functions -----------------------------------------------
 
 # returns a new array containting of of each tetromino type
@@ -22,6 +23,9 @@ static func _create_all() -> Array[Tetromino]:
 			_SShape.new(), 
 			_ZShape.new()]
 
+
+# ----- private static variables -----------------------------------------------
+
 # the current tetrominos that will be returned by the next() call
 static var _current_tetrominos: Array[Tetromino] = []
 
@@ -30,6 +34,9 @@ static var _current_tetrominos: Array[Tetromino] = []
 
 # Tetrominos are constructed of these ...
 class Block:
+
+	# ----- constants ----------------------------------------------------------
+
 	# no check necessary
 	const CHECK_NONE := 0
 	
@@ -53,6 +60,9 @@ class Block:
 	
 	# check overlap when attempting to move right or down
 	const CHECK_RIGHT_DOWN := CHECK_RIGHT | CHECK_DOWN
+	
+	
+	# ----- variables ----------------------------------------------------------
 
 	# block's relative position
 	var position: Vector2i
@@ -61,10 +71,15 @@ class Block:
 	# move a block
 	var _check_bits: int
 
-	# constructor
+
+	# ----- constructors -------------------------------------------------------
+	
 	func _init(x: int, y: int, check_bits: int):
 		position = Vector2i(x, y)
 		_check_bits = check_bits
+
+
+	# ----- public functions ---------------------------------------------------
 		
 	# returns true if the bit at the given index is set, otherwise
 	# returns false
@@ -77,9 +92,14 @@ class Block:
 # abstract base class for all tetromino types.
 @abstract class Tetromino:
 	
+	# ----- constants ----------------------------------------------------------
+	
 	# default orientation index - corresponds to the north orientation
 	# of the tetromino implemetation
 	const _DEFAULT_ORIENTATION_INDEX := 0;
+	
+	
+	# ----- variables ----------------------------------------------------------
 
 	# initial position within the game
 	var _position := Vector2i(8,0)
@@ -131,9 +151,12 @@ class Block:
 
 	# ----- internal helpers ---------------------------------------------------
 
+	# returns the orientation for the given index.  If no index is specified,
+	# the current index will be used.
 	func _get_orientation(orientation_index: int = _current_orientation_index) -> Array[Block]:
 		return _get_orientations()[orientation_index]
 
+	# rotates this tetromino.
 	func _rotate(new_index_func: Callable, tile_map: TileMapLayer) -> void:
 		var new_orientation_index = new_index_func.call()
 
@@ -145,15 +168,18 @@ class Block:
 			_current_orientation.assign(_get_orientation())
 			_render(tile_map)
 
+	# renders this tetromino.
 	func _render(tile_map: TileMapLayer) -> Tetromino:
 		for block in _current_orientation:
 			tile_map.set_cell(_position + block.position, 0, Vector2i(id(), 0))
 		return self
 
+	# clears the cells representing the current tetromino.
 	func _clear(tile_map: TileMapLayer) -> void:
 		for block in _current_orientation:
 			tile_map.erase_cell(_position + block.position)
 		
+	# determins if the tetromino can move in the given direction.
 	func _can_move(direction: Vector2i, layout: Array, tile_map: TileMapLayer) -> bool:
 		
 		var new_position = _position + direction
@@ -162,26 +188,16 @@ class Block:
 			var block: Block = node as Block
 			var new_block_position = new_position + block.position
 
-			## check game min/max X boundary conditions
-			#if new_block_position.x < Main.GAME_X_MIN || \
-			   #new_block_position.x > Main.GAME_X_MAX:
-				#return false
-				#
-			## check game max Y boundary conditions
-			#if new_block_position.y > Main.GAME_Y_MAX:
-				#_lock(tile_map)
-				#return false
-				
 			if direction == Vector2i.RIGHT:
 				if block.check(Block.CHECK_RIGHT):
 					if tile_map.get_cell_source_id(new_block_position) != -1:
 						return false
-			
+
 			if direction == Vector2i.LEFT:
 				if block.check(Block.CHECK_LEFT):
 					if tile_map.get_cell_source_id(new_block_position) != -1:
 						return false
-						
+
 			if direction == Vector2i.DOWN:
 				if block.check(Block.CHECK_DOWN):
 					if tile_map.get_cell_source_id(new_block_position) != -1:
@@ -189,7 +205,8 @@ class Block:
 						return false
 
 		return true
-		
+
+	# locks this tetromino in place
 	func _lock(tile_map: TileMapLayer) -> void:
 		_locked = true
 		
@@ -198,6 +215,8 @@ class Block:
 
 		Signals.locked.emit();
 		
+	# process the rows of the game grid from the bottom up.  If there
+	# are no cells in the current row, then processing completes.
 	func _process_rows(used_cells: Array[Vector2i], tile_map: TileMapLayer):
 		for i in range(Main.GAME_Y_MAX, -1, -1):
 			var row := used_cells.filter(func(cell: Vector2i) -> bool:
@@ -218,17 +237,21 @@ class Block:
 			else:
 				print("Row: ", i, " has ", row.size(), " cells")
 		
+	# gets the used cells of the given TileMapLayer excluding those
+	# cells making up the border
 	func _get_used_cells(tile_map: TileMapLayer) -> Array[Vector2i]:
 		return tile_map.get_used_cells().filter(func(cell: Vector2i) -> bool:
 			if cell.x == 0 || cell.x == Main.GRID_X_MAX || cell.y == Main.GRID_Y_MAX:
 				return false
 			return true
 			)
-		
+
 
 # ----- private class: TShape --------------------------------------------------
 
 class _TShape extends Tetromino:
+	
+	# ----- variables ----------------------------------------------------------
 
 	static var _id = 0
 
@@ -263,6 +286,8 @@ class _TShape extends Tetromino:
 		],
 	]
 
+	# ----- Tetromino functions ------------------------------------------------
+
 	func id() -> int:
 		return _id
 
@@ -272,6 +297,8 @@ class _TShape extends Tetromino:
 # ----- private class: IShape --------------------------------------------------
 
 class _IShape extends Tetromino:
+	
+	# ----- variables ----------------------------------------------------------
 
 	static var _id = 1
 
@@ -306,15 +333,20 @@ class _IShape extends Tetromino:
 		],
 	]
 
+	# ----- Tetromino functions ------------------------------------------------
+
 	func id() -> int:
 		return _id
 
 	func _get_orientations() -> Array[Array]:
 		return _orientations
 
+
 # ----- private class: OShape --------------------------------------------------
 		
 class _OShape extends Tetromino:
+
+	# ----- variables ----------------------------------------------------------
 
 	static var _id = 2
 
@@ -349,15 +381,20 @@ class _OShape extends Tetromino:
 		],
 	]
 
+	# ----- Tetromino functions ------------------------------------------------
+
 	func id() -> int:
 		return _id
 
 	func _get_orientations() -> Array[Array]:
 		return _orientations
 
+
 # ----- private class: LShape --------------------------------------------------
 
 class _LShape extends Tetromino:
+	
+	# ----- variables ----------------------------------------------------------
 	
 	static var _id = 3
 	
@@ -391,16 +428,21 @@ class _LShape extends Tetromino:
 			Block.new(1, 2, Block.CHECK_ALL),
 		],
 	]
+
+	# ----- Tetromino functions ------------------------------------------------
 	
 	func id() -> int:
 		return _id
 		
 	func _get_orientations() -> Array[Array]:
 		return _orientations
-		
+
+
 # ----- private class: JShape --------------------------------------------------
 
 class _JShape extends Tetromino:
+	
+	# ----- variables ----------------------------------------------------------
 
 	static var _id = 4
 
@@ -434,6 +476,8 @@ class _JShape extends Tetromino:
 			Block.new(1, 2, Block.CHECK_RIGHT_DOWN),
 		],
 	]
+	
+	# ----- Tetromino functions ------------------------------------------------
 
 	func id() -> int:
 		return _id
@@ -444,6 +488,8 @@ class _JShape extends Tetromino:
 # ----- private class: SShape --------------------------------------------------
 
 class _SShape extends Tetromino:
+	
+	# ----- variables ----------------------------------------------------------
 
 	static var _id = 5
 
@@ -478,15 +524,20 @@ class _SShape extends Tetromino:
 		],
 	]
 
+	# ----- Tetromino functions ------------------------------------------------
+
 	func id() -> int:
 		return _id
 
 	func _get_orientations() -> Array[Array]:
 		return _orientations
 
+
 # ----- private class: ZShape --------------------------------------------------
 
 class _ZShape extends Tetromino:
+	
+	# ----- variables ----------------------------------------------------------
 
 	static var _id = 6
 
@@ -520,6 +571,8 @@ class _ZShape extends Tetromino:
 			Block.new(0, 2, Block.CHECK_ALL),
 		], 
 	]
+	
+	# ----- Tetromino functions ------------------------------------------------
 
 	func id() -> int:
 		return _id
