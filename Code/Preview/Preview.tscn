@@ -126,10 +126,3 @@ tile_set = SubResource("TileSet_0hteq")
 
 [node name="PreviewCamera" type="Camera2D" parent="Port" unique_id=2000100719]
 position = Vector2(128, 128)
-
-[node name="ColorRect" type="ColorRect" parent="Port" unique_id=675509701]
-offset_left = 64.0
-offset_top = 64.0
-offset_right = 128.0
-offset_bottom = 128.0
-color = Color(1, 0.050980393, 0.019607844, 1)

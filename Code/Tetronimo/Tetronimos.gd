@@ -5,19 +5,21 @@ class_name Tetrominos
 
 # returns a random Tetronimo upon each invocation.
 static func next() -> Tetromino:
-	if _current_tetrominos.is_empty():
-		_current_tetrominos.assign(_create_all())
-		_current_tetrominos.shuffle()
+	_refill_if_empty()
 		
 	return _current_tetrominos.pop_back()
 	
 
 static func peek() -> Tetromino:
+	_refill_if_empty()
+
+	return _current_tetrominos.back()
+
+
+static func _refill_if_empty():
 	if _current_tetrominos.is_empty():
 		_current_tetrominos.assign(_create_all())
 		_current_tetrominos.shuffle()
-
-	return _current_tetrominos.back()
 
 
 # ----- private static functions -----------------------------------------------
