@@ -1,7 +1,7 @@
 extends State
 
 @onready 
-var tile_map_layer: TileMapLayer = $"../../TileMapLayer"
+var tile_map_layer: TileMapLayer = $"../../UI/PlayField"
 
 # ----- state methods ----------------------------------------------------------
 
@@ -19,4 +19,4 @@ func enter():
 			tile_map_layer.set_cell(cell_new, 0, tile_map_layer.get_cell_atlas_coords(cell))
 			tile_map_layer.erase_cell(cell)
 			
-	transition("Drop")
+	transition("NextLevel")

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bicwwf4quekuo"
-path="res://.godot/imported/tetris3.png-d21b451049ab7e1f28c1bda249263014.ctex"
+uid="uid://dodwk8rw6e0jq"
+path="res://.godot/imported/tetris_coords.png-d1933eede776057b8f8b9228021a180a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Main/assets/tetris3.png"
-dest_files=["res://.godot/imported/tetris3.png-d21b451049ab7e1f28c1bda249263014.ctex"]
+source_file="res://PlayField/assets/tetris_coords.png"
+dest_files=["res://.godot/imported/tetris_coords.png-d1933eede776057b8f8b9228021a180a.ctex"]
 
 [params]
 

@@ -16,7 +16,7 @@ const CW    := "CW"
 const CCW   := "CCW"
 
 @onready 
-var tile_map_layer: TileMapLayer = $"../../TileMapLayer"
+var tile_map_layer: TileMapLayer = $"../../UI/PlayField"
 
 # initial block fall rate
 var fall_rate    := INITIAL_FALL_RATE
@@ -34,7 +34,14 @@ var current_tetromino: Tetrominos.Tetromino
 # ----- state methods ----------------------------------------------------------
 
 func enter():
-	current_tetromino = Tetrominos.next()
+	var current := Tetrominos.next()
+	var next := Tetrominos.peek()
+	
+	var blocks: Array[Tetrominos.Block] = []
+	blocks.assign(next.get_orientation())
+	GameSignals.set_preview.emit(blocks, 1, Vector2i(next.id(), Main.level));
+
+	current_tetromino = current
 
 	
 func physics_update(delta: float):

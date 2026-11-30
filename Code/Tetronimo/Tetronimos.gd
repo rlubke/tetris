@@ -10,6 +10,14 @@ static func next() -> Tetromino:
 		_current_tetrominos.shuffle()
 		
 	return _current_tetrominos.pop_back()
+	
+
+static func peek() -> Tetromino:
+	if _current_tetrominos.is_empty():
+		_current_tetrominos.assign(_create_all())
+		_current_tetrominos.shuffle()
+
+	return _current_tetrominos.back()
 
 
 # ----- private static functions -----------------------------------------------
@@ -103,7 +111,7 @@ class Block:
 	# ----- variables ----------------------------------------------------------
 
 	# initial position within the game
-	var _position := Vector2i(5,0)
+	var _position := Vector2i(5, -1)
 	
 	# the rotation index tracks the current
 	# orientation coordinates of the tetromino
@@ -119,7 +127,7 @@ class Block:
 	# ----- constructors -------------------------------------------------------
 
 	func _init():
-		_current_orientation.assign(_get_orientation())
+		_current_orientation.assign(get_orientation())
 
 
 	# ----- abstract functions -------------------------------------------------
@@ -153,31 +161,31 @@ class Block:
 
 	func rotate_ccw(tile_map: TileMapLayer):
 		_rotate(func(): return (_current_orientation_index + 3) % 4, tile_map)
+		
+	# returns the orientation for the given index.  If no index is specified,
+	# the current index will be used.
+	func get_orientation(orientation_index: int = _current_orientation_index) -> Array[Block]:
+		return _get_orientations()[orientation_index]
 
 
 	# ----- internal helpers ---------------------------------------------------
-
-	# returns the orientation for the given index.  If no index is specified,
-	# the current index will be used.
-	func _get_orientation(orientation_index: int = _current_orientation_index) -> Array[Block]:
-		return _get_orientations()[orientation_index]
 
 	# rotates this tetromino.
 	func _rotate(new_index_func: Callable, tile_map: TileMapLayer) -> void:
 		var new_orientation_index = new_index_func.call()
 
-		if _can_move(Vector2i.ZERO, _get_orientation(new_orientation_index), tile_map):
+		if _can_move(Vector2i.ZERO, get_orientation(new_orientation_index), tile_map):
 			# clear before rotate to ensure the correct grid-cells
 			# are reset.
 			_clear(tile_map)
 			_current_orientation_index = new_orientation_index
-			_current_orientation.assign(_get_orientation())
+			_current_orientation.assign(get_orientation())
 			_render(tile_map)
 
 	# renders this tetromino.
 	func _render(tile_map: TileMapLayer) -> Tetromino:
 		for block in _current_orientation:
-			tile_map.set_cell(_position + block.position, 0, Vector2i(id(), 2))
+			tile_map.set_cell(_position + block.position, 0, Vector2i(id(), Main.level))
 		return self
 
 	# clears the cells representing the current tetromino.

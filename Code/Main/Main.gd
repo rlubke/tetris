@@ -15,6 +15,7 @@ const GAME_X_MAX := 10
 const GAME_Y_MIN := 0
 const GAME_Y_MAX := 20
 
+static var level := 0;
 
 # ----- instance variables -----------------------------------------------------
 
@@ -22,7 +23,9 @@ const GAME_Y_MAX := 20
 var fsm: FiniteStateMachine = $FiniteStateMachine
 
 @onready 
-var tile_map_layer: TileMapLayer = $TileMapLayer
+var tile_map_layer: TileMapLayer = $UI/PlayField
+
+var level_index := 0;
 
 
 func _ready() -> void:

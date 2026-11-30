@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://b1knrcwx4267t"]
+
+[ext_resource type="Script" uid="uid://b2fbqhwx8r5lb" path="res://UI/UI.gd" id="1_dhe1o"]
+[ext_resource type="PackedScene" uid="uid://o8iq0h2tchey" path="res://PlayField/PlayField.tscn" id="2_q0uhn"]
+[ext_resource type="PackedScene" uid="uid://h03ce6crflqd" path="res://Preview/Preview.tscn" id="3_e707p"]
+[ext_resource type="FontFile" uid="uid://c1rf3maug83sp" path="res://UI/assets/PressStart2P-Regular.ttf" id="4_f1fl4"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7ev3u"]
+content_margin_top = 18.0
+content_margin_bottom = 36.0
+bg_color = Color(0.6, 0.6, 0.6, 0.23921569)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 4
+border_color = Color(0.28668353, 0.28668362, 0.28668338, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="UI" type="Control" unique_id=187010759]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dhe1o")
+
+[node name="PlayField" parent="." unique_id=1944273361 instance=ExtResource("2_q0uhn")]
+position = Vector2(896, 0)
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1905438059]
+layout_mode = 0
+offset_left = 1714.0
+offset_top = 186.0
+offset_right = 2112.0
+offset_bottom = 590.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_7ev3u")
+
+[node name="Label" type="Label" parent="PanelContainer" unique_id=297944190]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_fonts/font = ExtResource("4_f1fl4")
+theme_override_font_sizes/font_size = 67
+text = "Next"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Preview" parent="PanelContainer" unique_id=667211814 instance=ExtResource("3_e707p")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8

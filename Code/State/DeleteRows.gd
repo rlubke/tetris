@@ -2,7 +2,7 @@ extends State
 
 
 @onready 
-var tile_map_layer: TileMapLayer = $"../../TileMapLayer"
+var tile_map_layer: TileMapLayer = $"../../UI/PlayField"
 
 # ----- state methods ----------------------------------------------------------
 

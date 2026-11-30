@@ -1,14 +1,12 @@
 extends State
 
 @onready 
-var tile_map_layer: TileMapLayer = $"../../TileMapLayer"
+var tile_map_layer: TileMapLayer = $"../../UI/PlayField"
 
 # ----- state methods ----------------------------------------------------------
 
 func enter():
-	print("COMPLETED_ROWS ENTER")
-	var rows := _process_rows(tile_map_layer.get_used_game_cells(),
-							  tile_map_layer)
+	var rows := _process_rows(tile_map_layer.get_used_game_cells())
 	
 	if rows.is_empty():
 		transition("Drop", true)
@@ -21,7 +19,7 @@ func enter():
 	
 # process the rows of the game grid from the bottom up.  If there
 # are no cells in the current row, then processing completes.
-func _process_rows(used_cells: Array[Vector2i], tile_map: TileMapLayer) -> Array[int]:
+func _process_rows(used_cells: Array[Vector2i]) -> Array[int]:
 	var rows: Array[int] = []
 
 	for i in range(Main.GAME_Y_MAX, -1, -1):

@@ -1,4 +1,5 @@
-extends State
+extends Control
+class_name UI
 
 
 # Called when the node enters the scene tree for the first time.
