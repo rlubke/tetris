@@ -1,3 +1,4 @@
+extends Node
 class_name Tetrominos
 
 # ----- public static functions ------------------------------------------------
@@ -90,7 +91,7 @@ class Block:
 # ----- class: Tetronimo -------------------------------------------------------
 
 # abstract base class for all tetromino types.
-@abstract class Tetromino:
+@abstract class Tetromino extends Node:
 	
 	# ----- constants ----------------------------------------------------------
 	
@@ -102,7 +103,7 @@ class Block:
 	# ----- variables ----------------------------------------------------------
 
 	# initial position within the game
-	var _position := Vector2i(8,0)
+	var _position := Vector2i(5,0)
 	
 	# the rotation index tracks the current
 	# orientation coordinates of the tetromino
@@ -111,6 +112,7 @@ class Block:
 	# the current orientation
 	var _current_orientation: Array[Block] = []
 	
+	# if this tetronimo is locked in place
 	var _locked: bool = false
 	
 	
@@ -129,18 +131,22 @@ class Block:
 	
 	# ----- public functions ---------------------------------------------------
 	
+	func is_locked():
+		return _locked
+	
 	func drop(tile_map: TileMapLayer) -> void:
-		while !_locked:
-			move(Vector2i.DOWN, tile_map)
-		
+		while move(Vector2i.DOWN, tile_map):
+			continue
 
-	func move(direction: Vector2i, tile_map: TileMapLayer) -> Tetromino:
+	func move(direction: Vector2i, tile_map: TileMapLayer) -> bool:
 		if direction != Vector2i.UP && _can_move(direction, _current_orientation, tile_map):
 			_clear(tile_map)
 			_position += direction
 			_render(tile_map)
 
-		return self
+			return true
+
+		return false
 	
 	func rotate_cw(tile_map: TileMapLayer):
 		_rotate(func(): return (_current_orientation_index + 1) % 4, tile_map)
@@ -171,7 +177,7 @@ class Block:
 	# renders this tetromino.
 	func _render(tile_map: TileMapLayer) -> Tetromino:
 		for block in _current_orientation:
-			tile_map.set_cell(_position + block.position, 0, Vector2i(id(), 0))
+			tile_map.set_cell(_position + block.position, 0, Vector2i(id(), 2))
 		return self
 
 	# clears the cells representing the current tetromino.
@@ -201,50 +207,10 @@ class Block:
 			if direction == Vector2i.DOWN:
 				if block.check(Block.CHECK_DOWN):
 					if tile_map.get_cell_source_id(new_block_position) != -1:
-						_lock(tile_map)
+						_locked = true;
 						return false
 
 		return true
-
-	# locks this tetromino in place
-	func _lock(tile_map: TileMapLayer) -> void:
-		_locked = true
-		
-		# check for completed rows
-		_process_rows(_get_used_cells(tile_map), tile_map)
-
-		Signals.locked.emit();
-		
-	# process the rows of the game grid from the bottom up.  If there
-	# are no cells in the current row, then processing completes.
-	func _process_rows(used_cells: Array[Vector2i], tile_map: TileMapLayer):
-		for i in range(Main.GAME_Y_MAX, -1, -1):
-			var row := used_cells.filter(func(cell: Vector2i) -> bool:
-				if cell.y == i:
-					return true
-				return false
-				)
-			if row.is_empty():
-				break
-			elif row.size() == 20:
-				print("ROW ", i, " COMPLETED")
-				for ii in row:
-					tile_map.erase_cell(ii)
-				for iii in _get_used_cells(tile_map):
-					var iii_d = iii + Vector2i.DOWN
-					tile_map.set_cell(iii_d, 0, tile_map.get_cell_atlas_coords(iii))
-					tile_map.erase_cell(iii)
-			else:
-				print("Row: ", i, " has ", row.size(), " cells")
-		
-	# gets the used cells of the given TileMapLayer excluding those
-	# cells making up the border
-	func _get_used_cells(tile_map: TileMapLayer) -> Array[Vector2i]:
-		return tile_map.get_used_cells().filter(func(cell: Vector2i) -> bool:
-			if cell.x == 0 || cell.x == Main.GRID_X_MAX || cell.y == Main.GRID_Y_MAX:
-				return false
-			return true
-			)
 
 
 # ----- private class: TShape --------------------------------------------------
