@@ -40,9 +40,9 @@ func enter():
 	
 	var blocks: Array[Tetrominos.Block] = []
 	blocks.assign(next.get_orientation())
-	GameSignals.set_preview.emit(blocks, 1, Vector2i(next.id(), Main.level));
+	GameSignals.set_preview.emit(blocks, 1, Vector2i(next.id(), Main.level_to_atlas_y()));
 	
-	if !current.place(Vector2i(5, -1), tile_map_layer):
+	if !current.place(Vector2i(5, 0), tile_map_layer):
 		transition("GameOver")
 		
 	current_tetromino = current

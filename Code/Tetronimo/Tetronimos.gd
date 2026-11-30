@@ -199,7 +199,7 @@ class Block:
 	# renders this tetromino.
 	func _render(tile_map: TileMapLayer) -> Tetromino:
 		for block in _current_orientation:
-			tile_map.set_cell(_position + block.position, 0, Vector2i(id(), Main.level))
+			tile_map.set_cell(_position + block.position, 0, Vector2i(id(), Main.level_to_atlas_y()))
 		return self
 
 	# clears the cells representing the current tetromino.
