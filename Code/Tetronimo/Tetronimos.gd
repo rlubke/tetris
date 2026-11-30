@@ -113,7 +113,7 @@ class Block:
 	# ----- variables ----------------------------------------------------------
 
 	# initial position within the game
-	var _position := Vector2i(5, -1)
+	var _position := Vector2i.ZERO
 	
 	# the rotation index tracks the current
 	# orientation coordinates of the tetromino
@@ -140,6 +140,20 @@ class Block:
 	
 	
 	# ----- public functions ---------------------------------------------------
+	
+	func place(position: Vector2i, tile_map_layer: TileMapLayer) -> bool:
+		_position = position;
+		
+		var can_place = true;
+		
+		for block in _current_orientation:
+			var pos = _position + block.position
+			if tile_map_layer.get_cell_source_id(pos) != -1:
+				can_place = false;
+
+		_render(tile_map_layer)
+		
+		return can_place;
 	
 	func is_locked():
 		return _locked

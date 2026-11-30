@@ -40,7 +40,11 @@ func enter():
 	var blocks: Array[Tetrominos.Block] = []
 	blocks.assign(next.get_orientation())
 	GameSignals.set_preview.emit(blocks, 1, Vector2i(next.id(), Main.level));
-
+	
+	if !current.place(Vector2i(5, 0), tile_map_layer):
+		print("Can't Place!")
+		transition("GameOver")
+		
 	current_tetromino = current
 
 	
