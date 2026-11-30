@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://o8iq0h2tchey" path="res://PlayField/PlayField.tscn" id="2_q0uhn"]
 [ext_resource type="PackedScene" uid="uid://h03ce6crflqd" path="res://Preview/Preview.tscn" id="3_e707p"]
 [ext_resource type="FontFile" uid="uid://c1rf3maug83sp" path="res://UI/assets/PressStart2P-Regular.ttf" id="4_f1fl4"]
+[ext_resource type="Script" uid="uid://bmk8vxdkricgs" path="res://UI/MainMenuContainer.gd" id="5_f1fl4"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7ev3u"]
 content_margin_top = 20.0
@@ -23,6 +24,27 @@ corner_radius_bottom_left = 6
 content_margin_top = 30.0
 
 [sub_resource type="Theme" id="Theme_t2inf"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_t2inf"]
+bg_color = Color(0.27058825, 0.27058825, 0.27058825, 0.79607844)
+border_width_left = 15
+border_width_top = 15
+border_width_right = 15
+border_width_bottom = 15
+border_color = Color(0.19463986, 0.5066407, 0.50060225, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+expand_margin_left = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rwtoa"]
+content_margin_top = 73.0
+bg_color = Color(0.6, 0.6, 0.6, 0.72156864)
+expand_margin_left = 20.0
+expand_margin_top = 20.0
+expand_margin_right = 20.0
+expand_margin_bottom = 20.0
 
 [node name="UI" type="Control" unique_id=187010759]
 layout_mode = 3
@@ -112,3 +134,52 @@ theme_override_fonts/font = ExtResource("4_f1fl4")
 theme_override_font_sizes/font_size = 46
 text = "0"
 horizontal_alignment = 1
+
+[node name="GameOverContainer" type="PanelContainer" parent="." unique_id=1668507756]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+offset_left = 1006.0
+offset_top = 638.0
+offset_right = 1556.0
+offset_bottom = 802.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_t2inf")
+
+[node name="GameOver" type="Label" parent="GameOverContainer" unique_id=400713392]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_f1fl4")
+theme_override_font_sizes/font_size = 55
+text = "Game Over!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MainMenuContainer" type="PanelContainer" parent="." unique_id=361980224]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 1119.0
+offset_top = 564.5
+offset_right = 1441.0
+offset_bottom = 930.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_rwtoa")
+script = ExtResource("5_f1fl4")
+
+[node name="MenuVBox" type="VBoxContainer" parent="MainMenuContainer" unique_id=2026877937]
+layout_mode = 2
+theme_override_constants/separation = 50
+
+[node name="NewGameButton" type="Button" parent="MainMenuContainer/MenuVBox" unique_id=1532201400]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_f1fl4")
+theme_override_font_sizes/font_size = 50
+text = "Play!"
+
+[node name="QuitButton" type="Button" parent="MainMenuContainer/MenuVBox" unique_id=1303439619]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_f1fl4")
+theme_override_font_sizes/font_size = 52
+text = "Quit!
+"

@@ -1,4 +1,5 @@
 extends State
+class_name Drop
 
 # amount of time that must pass before block falls one line
 const INITIAL_FALL_RATE := 1.0
@@ -41,8 +42,7 @@ func enter():
 	blocks.assign(next.get_orientation())
 	GameSignals.set_preview.emit(blocks, 1, Vector2i(next.id(), Main.level));
 	
-	if !current.place(Vector2i(5, 0), tile_map_layer):
-		print("Can't Place!")
+	if !current.place(Vector2i(5, -1), tile_map_layer):
 		transition("GameOver")
 		
 	current_tetromino = current

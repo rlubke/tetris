@@ -144,16 +144,14 @@ class Block:
 	func place(position: Vector2i, tile_map_layer: TileMapLayer) -> bool:
 		_position = position;
 		
-		var can_place = true;
-		
 		for block in _current_orientation:
 			var pos = _position + block.position
 			if tile_map_layer.get_cell_source_id(pos) != -1:
-				can_place = false;
+				return false;
 
 		_render(tile_map_layer)
 		
-		return can_place;
+		return true;
 	
 	func is_locked():
 		return _locked

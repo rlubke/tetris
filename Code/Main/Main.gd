@@ -15,7 +15,7 @@ const GAME_X_MAX := 10
 const GAME_Y_MIN := 0
 const GAME_Y_MAX := 20
 
-static var level := 0;
+static var level := 0
 
 # ----- instance variables -----------------------------------------------------
 
@@ -26,7 +26,3 @@ var fsm: FiniteStateMachine = $FiniteStateMachine
 var tile_map_layer: TileMapLayer = $UI/PlayField
 
 var level_index := 0;
-
-
-func _ready() -> void:
-	fsm.transition("Drop")

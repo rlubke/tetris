@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://d0p31xi02asc4" path="res://State/DropRemainder.gd" id="9_6ivxk"]
 [ext_resource type="Script" uid="uid://na3weuyylfs4" path="res://State/NextLevel.gd" id="10_kf8jr"]
 [ext_resource type="PackedScene" uid="uid://b1knrcwx4267t" path="res://UI/UI.tscn" id="10_wltqy"]
+[ext_resource type="Script" uid="uid://cgammols5dnud" path="res://Main/Initial.gd" id="11_kf8jr"]
 
 [node name="Main" type="Node2D" unique_id=579991754]
 script = ExtResource("1_83ytx")
@@ -18,7 +19,7 @@ script = ExtResource("1_83ytx")
 
 [node name="FiniteStateMachine" type="Node" parent="." unique_id=1068330035 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("3_bor5n")
-initial_state = NodePath("Drop")
+initial_state = NodePath("Initial")
 metadata/_custom_type_script = "uid://doejhfgthu4ky"
 
 [node name="NewGame" type="Node" parent="FiniteStateMachine" unique_id=926524727]
@@ -48,3 +49,9 @@ metadata/_custom_type_script = "uid://2y37yx57ooc4"
 [node name="NextLevel" type="Node" parent="FiniteStateMachine" unique_id=70541167]
 script = ExtResource("10_kf8jr")
 metadata/_custom_type_script = "uid://2y37yx57ooc4"
+
+[node name="Initial" type="Node" parent="FiniteStateMachine" unique_id=1293979291]
+script = ExtResource("11_kf8jr")
+metadata/_custom_type_script = "uid://2y37yx57ooc4"
+
+[editable path="UI"]

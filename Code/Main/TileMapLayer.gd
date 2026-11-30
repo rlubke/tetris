@@ -36,14 +36,12 @@ func pop_tile(coords: Vector2i, latch: CountdownLatch) -> void:
 	erase_cell(coords)
 
 	# Grow slightly, then shrink to nothing
-	print("Start Anim")
 	var tween := create_tween()
 	tween.tween_property(sprite, "scale", Vector2(1.2, 1.2), 0.1) \
 		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	tween.tween_property(sprite, "scale", Vector2.ZERO, 0.25) \
 		.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
 	tween.finished.connect(func():
-		print("Anim Done")
 		latch.count_down()
 		sprite.queue_free()
 	)

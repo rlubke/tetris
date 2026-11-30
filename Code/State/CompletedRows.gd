@@ -1,4 +1,5 @@
 extends State
+class_name CompletedRows
 
 @onready 
 var tile_map_layer: TileMapLayer = $"../../UI/PlayField"
@@ -31,9 +32,6 @@ func _process_rows(used_cells: Array[Vector2i]) -> Array[int]:
 		if row.is_empty():
 			break
 		elif row.size() == 10:
-			print("Row[", i, "] Complete!")
 			rows.append(i)
-		else:
-			print("Row[", i, "] has ", row.size(), " blocks.")
 			
 	return rows
