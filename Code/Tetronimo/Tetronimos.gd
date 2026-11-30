@@ -188,6 +188,7 @@ class Block:
 	func _rotate(new_index_func: Callable, tile_map: TileMapLayer) -> void:
 		var new_orientation_index = new_index_func.call()
 
+		# TODO Fix issue with I piece getting stuck in walls on rotate
 		if _can_move(Vector2i.ZERO, get_orientation(new_orientation_index), tile_map):
 			# clear before rotate to ensure the correct grid-cells
 			# are reset.
