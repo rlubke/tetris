@@ -30,7 +30,7 @@ func on_lines_update(delta: int) -> void:
 	cur_score += delta * 10 * (Main.level + 1);
 	score.text = str(cur_score)
 	
-	if current >= (10 * (Main.level + 1)):
+	if current >= (2 * (Main.level + 1)):
 		var current_level = int(level.text)
 		current_level += 1;
 		level.text = str(current_level)
