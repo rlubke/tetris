@@ -16,6 +16,8 @@ const DROP  := "Drop"
 const CW    := "CW"
 const CCW   := "CCW"
 
+const START_LOCATION := Vector2i(5, 0)
+
 @onready 
 var tile_map_layer: TileMapLayer = $"../../UI/PlayField"
 
@@ -42,7 +44,7 @@ func enter():
 	blocks.assign(next.get_orientation())
 	GameSignals.set_preview.emit(blocks, 1, Vector2i(next.id(), Main.level_to_atlas_y()));
 	
-	if !current.place(Vector2i(5, 0), tile_map_layer):
+	if !current.place(START_LOCATION, tile_map_layer):
 		transition("GameOver")
 		
 	current_tetromino = current
@@ -56,13 +58,15 @@ func physics_update(delta: float):
 
 	if _process_gravity(delta):
 		current_tetromino.move(Vector2i.DOWN, tile_map_layer)
-	
+
+
 # ----- helper functions -------------------------------------------------------
 
 # resets the delay processing to its original state
 func _delay_reset() -> void:
 	repeat_delay = REPEAT_DELAY
-	
+
+
 # if the movement delay has been exceeded, return true
 # otherwise return false.
 func _check_delay() -> bool:
@@ -72,6 +76,7 @@ func _check_delay() -> bool:
 	else:
 		repeat_delay = 0
 		return true
+
 
 # user input handling logic.
 func _handle_input() -> void:
@@ -116,6 +121,7 @@ func _handle_input() -> void:
 
 	elif Input.is_action_just_pressed(DROP):
 		current_tetromino.drop(tile_map_layer)
+
 
 # returns true when downward movement of the block should occur,
 # otherwise returns false.
