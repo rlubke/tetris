@@ -15,4 +15,5 @@ func enter():
 			await tile_map_layer.pop_tile(Vector2i(i, row), latch)
 
 	await latch.wait()
+
 	transition("DropRemainder")
